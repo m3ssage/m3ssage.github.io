@@ -1,10 +1,11 @@
 # Constraints
 
-Last reviewed: 2026-10-15 by @eelco
+Last reviewed: 2026-11-30 by @eelco (secret-scan als vierde poort toegevoegd, op zijn opdracht)
 
 ## Floor (altijd, blokkerend, draait al)
 
-- Geen secrets in de source (tokens, API-keys, wachtwoorden, private keys)
+- Geen secrets in de source (tokens, API-keys, wachtwoorden, private keys): de hygiëne-poort dekt de
+  gewijzigde bestanden vóór de push, de secret-scan in CI dekt daarna de hele tree (zie de poorttabel)
 - Geen lokale home-paden in tekst, config of frontmatter
 - Geen post zonder header-afbeelding, `<!-- more -->`-marker of geldige frontmatter
 - Kop-afbeelding altijd met breedte-attribuut (`{ align=right width="250" loading=lazy }`): een
@@ -36,7 +37,15 @@ Deze floor wordt al afgedwongen door twee poorten die vóór de push draaien, pl
 |-------|----------|------|
 | Inhoud | `blog-axi --changed` (exit 1 = fouten, 3 = beslissing van de gebruiker nodig) | asset-paden, frontmatter/datum, bestandsnaam, header-afbeelding, more-marker, de semantische neutraliteitspoort, de categorie-audit en de taalregel |
 | Hygiëne | `.git/hooks/pre-push` → `python3 ~/.hermes/scripts/publicatie_hygiene.py --quiet --dashes=off` | secrets en lokale home-paden |
+| Secrets | CI-stap `Secret scan (gitleaks)` → `gitleaks dir . --redact` (v8.30.1, sha256-gepind, binary in `/tmp` zodat de checkout schoon blijft) | elke credential-vorm in de hele tree van de commit die publiceert (gitleaks' eigen regelset, plus `.env`/`*.pem`/`*.key` op bestandsnaam); de hygiëne-poort kijkt alleen naar de gewijzigde bestanden en alleen vóór de push |
 | Complexiteit | CI-stap `Complexity scoreboard` → `python3 scripts/scoreboard.py --baseline scripts/complexity-baseline.json` | cyclomatic complexity per blok (radon): boven 10 faalt, tenzij de uitzondering met reden en gemeten waarde in `scripts/complexity-baseline.json` staat — een bekend blok mag niet boven zijn eigen waarde groeien |
+
+De secret-scan kijkt naar de tree, niet naar de historie: de volledige historie (353 commits) is op
+2026-11-30 één keer gescand en gaf één treffer, `generic-api-key` in `_includes/js/mermaid.min.js.map`
+(een geminifieerde source map die niet meer in de repo staat) — een false positive. Daarom is er géén
+baseline-bestand: een baseline op een bestand dat niemand meer aanraakt verbergt het volgende echte
+finding. Een credential die ooit is gecommit en later verwijderd, staat nog wel in de historie; dat is
+een rotatie- en geen poortvraag.
 
 Em/en-dashes zijn schrijfstijl, geen fout: daarom `--dashes=off` (gemeten 2026-10-07: 349 in `docs/`).
 
@@ -47,13 +56,14 @@ Em/en-dashes zijn schrijfstijl, geen fout: daarom `--dashes=off` (gemeten 2026-1
 | Build | 0 warnings en een geslaagde build | `mkdocs build --strict` | CI, vóór de deploy (blokkerend) |
 | Publiceren | Alleen een groene build komt op de site | `mkdocs gh-deploy --force` na de strict-stap | CI |
 | Publicatie | De pagina die de lezer krijgt is deze post: titel in de `<h1>`, kop-afbeelding op `width="250"` in de lightbox, en elk beeld in de postinhoud laadt (200, `image/*`) | `python3 tests/acceptance/publicatie.py` (exit 0/1/2) | ná de deploy, en bij site-onderhoud (blokkeert de "klaar"-claim) |
+| Secrets | Geen credential in de tree die publiceert; exit 1 stopt de deploy | `gitleaks dir . --redact` (v8.30.1, sha256-gepind) | CI, direct na checkout, vóór de complexiteits- en de strict-stap (blokkerend) |
 | Complexiteit | Elk blok onder cyclomatic complexity 10, behalve de twee bekende blokken in `scripts/complexity-baseline.json` (`publicatie.py` `run` 12 en `scenario_images_load` 11, met reden); een bekend blok dat groeit faalt ook | `python3 scripts/scoreboard.py --baseline scripts/complexity-baseline.json` (radon; exit 0/1/2) | CI, vóór de strict build (blokkerend) |
 
 Faalt de strict-stap, dan stopt de CI-job en draait `gh-deploy` niet meer: een gewaarschuwde build
 publiceert dus niets. Lokaal is diezelfde build een waarschuwing en geen poort:
 `~/.venvs/blog/bin/mkdocs build --strict --site-dir ~/.hermes/cache/scratch/site-strict-$(date +%H%M%S)`
-(bouw buiten de repo, of naar de gitignorde `site/`). De drie poorten hierboven (twee vóór de push, de
-complexiteitspoort in CI) blijven de enige blokkerende checks op deze host.
+(bouw buiten de repo, of naar de gitignorde `site/`). De vier poorten hierboven (twee vóór de push, de
+complexiteits- en de secret-scan in CI) blijven de enige blokkerende checks op deze host.
 
 ## Gemeten, nog niet afgedwongen
 
