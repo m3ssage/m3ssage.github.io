@@ -41,13 +41,15 @@ ROOT_BESTANDEN = {
     "README.md",
     "AGENTS.md",
     "CONSTRAINTS.md",
-    "STATUS.md",
     "GLOSSARY.md",
     "requirements.txt",
     "mkdocs.yml",
     ".blog-poort.yaml",
     ".gitignore",
 }
+# Gegenereerd en gitignored: bestaat lokaal, nooit in een CI-checkout. Wie hier een
+# eis van maakt, laat de build falen op iets dat per ontwerp niet meereist.
+GEGENEREERD = {"STATUS.md"}
 # Bewust niet-bestaande paden, met de reden. Een historische vermelding hoort in de
 # verleden tijd in de tekst te staan ("stond hier tot ...") en is geen verwijzing.
 UITZONDERINGEN = {
@@ -87,6 +89,12 @@ def main(argv: list[str] | None = None) -> int:
         if not s or " " in s or EXTERN_OK.match(s):
             continue
         if s in UITZONDERINGEN:
+            continue
+        # Gegenereerd en gitignored: lokaal aanwezig, in CI niet. Niet eisen.
+        if s in GEGENEREERD:
+            continue
+        # Lokale git-state (.git/hooks/...), geen repo-inhoud: nooit in een checkout.
+        if s.startswith(".git/"):
             continue
         # MIME-types als `image/*` bevatten een slash maar zijn geen pad.
         if "/" in s and s.split("/")[-1] == "*":
