@@ -1,6 +1,6 @@
 {
   "gemeten": "2026-10-23",
-  "drempel": 10,
+  "_drempel": "Staat NIET hier: scripts/constraints.toml [complexity] max is de bron die scoreboard.py leest. Deze sleutel stond hier tot 2026-12-07 als \"drempel\": 10 en werd nooit gelezen -- op 1 zetten veranderde de poort niet (threshold bleef 10.0). Wie de drempel wil verzetten past de toml aan, niet dit bestand.",
   "waarom": "Ratel: deze twee blokken bestaan al en zijn eigendom van de eigenaar (tests/acceptance is de spec, niet de code van de agent). Ze mogen niet groeien, en elk nieuw blok boven de drempel faalt. Een regel die niet meer nodig is, meldt de scoreboard zelf; haal hem er dan uit.",
   "getolereerd": [
     {

@@ -1,0 +1,42 @@
+# De normatieve waarden van deze repo, op één plek.
+#
+# Waarom dit bestand bestaat: dezelfde drempel stond eerder op drie plekken
+# (scoreboard.py DEFAULT_MAX, complexity-baseline.json "drempel", CONSTRAINTS.md),
+# en twee daarvan werden nooit gelezen. Wie de JSON aanpaste, veranderde niets --
+# de poort bleef op 10,0 staan. Dat is de vorm van out-of-sync die je niet ziet.
+#
+# Regel: een getal dat een poort gebruikt, staat hier. CONSTRAINTS.md noemt het
+# getal niet meer maar verwijst naar deze sleutel. Een getal dat niemand leest
+# hoort hier niet: dan is het een meting en die staat in STATUS.md.
+#
+# Wat hier NIET hoort: versie-pins van dependencies (die staan in requirements.txt,
+# en dat bestand is de bron die pip leest) en metingen zoals het aantal posts.
+
+[complexity]
+# Beningo's drempel en de gangbare grens uit de literatuur. scoreboard.py leest
+# deze waarde; de hardcoded DEFAULT_MAX is alleen nog een fallback als dit bestand
+# onleesbaar is, zodat een kapot configuratiebestand de poort niet stil uitzet.
+max = 10.0
+# D/E/F-rank: herschrijven, niet meer aanpassen. Alleen rapportage, geen fail.
+high = 20.0
+
+[taal]
+# De taaldrempel uit de neutraliteits-/taalpoort: onder deze waarde is een post
+# zeker niet over Nederland, daarboven vraagt de poort om een oordeel.
+# LET OP: blog-axi leest deze waarde nog niet (peildatum 2026-12-07); daar staat
+# hij nog in de aanroep. Tot die overstap is dit de bedoelde waarde, niet de
+# afgedwongen waarde -- en dat verschil hoort zichtbaar te zijn, niet verstopt.
+fail_drempel = 0.049
+letop_vanaf = 0.05
+letop_tot = 0.30
+
+[publicatie]
+# Een post toont zijn kop-afbeelding alleen met dit breedte-attribuut; zonder
+# attribuut rendert een vierkant 1024px-beeld paginabreed.
+beeldbreedte = 250
+
+[build]
+# De strict build mag niet boven deze grens komen; boven de ~8 s van vandaag is
+# er ruimte, maar een build die een minuut doet betekent dat er iets structureel
+# mis is met de site.
+max_seconden = 60

@@ -37,8 +37,37 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_SCOPE = ["tests"]
+# Fallbacks, niet de bron. De echte waarden staan in scripts/constraints.toml; die
+# worden hieronder gelezen. Staat daar iets onleesbaars, dan draait de poort op deze
+# waarden en meldt dat -- een configuratiefout mag de poort niet stil uitzetten.
 DEFAULT_MAX = 10.0  # Beningo's drempel, en de gangbare grens uit de literatuur
 HIGH = 20.0  # D/E/F-rank: herschrijven, niet meer aanpassen
+CONSTRAINTS = REPO / "scripts" / "constraints.toml"
+
+
+def load_constraints(path: Path = CONSTRAINTS) -> tuple[float, float, str]:
+    """(max, high, waarschuwing) uit constraints.toml.
+
+    Waarom dit bestaat: de drempel stond eerder op drie plekken -- hier, in
+    complexity-baseline.json en in CONSTRAINTS.md -- en alleen deze werd gelezen.
+    Wie de JSON aanpaste, veranderde niets. Eén bron, en deze repo leest hem.
+    """
+    try:
+        import tomllib
+    except ImportError:  # Python < 3.11
+        return DEFAULT_MAX, HIGH, f"{path.name}: tomllib ontbreekt, fallback-drempels gebruikt"
+    try:
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        return DEFAULT_MAX, HIGH, f"{path.name} onleesbaar ({exc}); fallback-drempels gebruikt"
+    except Exception as exc:  # ongeldige TOML
+        return DEFAULT_MAX, HIGH, f"{path.name} is geen geldige TOML ({exc}); fallback gebruikt"
+    c = raw.get("complexity") or {}
+    try:
+        return float(c.get("max", DEFAULT_MAX)), float(c.get("high", HIGH)), ""
+    except (TypeError, ValueError):
+        return DEFAULT_MAX, HIGH, f"{path.name}: complexity.max/high niet numeriek; fallback gebruikt"
+
 
 
 def find_radon() -> list[str] | None:
@@ -125,6 +154,14 @@ def load_baseline(path: str) -> tuple[dict[str, float], str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Cyclomatic-complexity scoreboard.")
+    # De drempels komen uit scripts/constraints.toml, niet uit deze code. Een
+    # onleesbaar bestand is een let-op, geen stille terugval.
+    cmax, chigh, cwarn = load_constraints()
+    if cwarn:
+        print(f"let op: {cwarn}", file=sys.stderr)
+    global HIGH
+    HIGH = chigh
+
     ap.add_argument(
         "--path",
         action="append",
@@ -134,8 +171,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--max",
         type=float,
-        default=DEFAULT_MAX,
-        help=f"drempel per blok (standaard {DEFAULT_MAX:g})",
+        default=cmax,
+        help=f"drempel per blok (uit scripts/constraints.toml; standaard {cmax:g})",
     )
     ap.add_argument("--top", type=int, default=5, help="hoeveel hoogste scores tonen (standaard 5)")
     ap.add_argument("--full", action="store_true", help="alle blokken boven de drempel")
