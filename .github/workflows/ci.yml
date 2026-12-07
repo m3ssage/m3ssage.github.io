@@ -40,6 +40,8 @@ jobs:
         run: |
           pip install radon==6.0.1
           python3 scripts/scoreboard.py --baseline scripts/complexity-baseline.json
+      - name: Constraints-referenties (verwijzingen leven)
+        run: python3 scripts/constraints_refs.py
       - name: Strict build (quality gate)
         run: mkdocs build --strict --site-dir /tmp/strict-build
       - run: mkdocs gh-deploy --force 
