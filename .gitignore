@@ -166,3 +166,9 @@ cython_debug/
 
 # Goldfish-reviewrapporten (EGM; lokale reviewuitvoer, niet publiceren)
 .egm/
+
+# STATUS.md is gegenereerd door scripts/constraints_status.py (de gemeten stand, met
+# tijdstempel). Het hoort niet in git: elke nacht een commit zou elke nacht een deploy
+# triggeren voor een meting, en de history zou vollopen met "status: <datum>"-regels.
+# De nacht ververst het bestand; het staat er dus altijd, maar het reist niet mee.
+STATUS.md
