@@ -1,0 +1,1832 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Europe delayed its AI rules, withdrew its AI liability directive and pushed the risk into product law. The constraint on deployment is not what models can do, but who can explain a decision afterwards.">
+      
+      
+      
+        <link rel="canonical" href="https://pages.bommel.xyz/blog/2026/12/08/the-human-in-the-loop-is-the-crumple-zone/">
+      
+      
+        <link rel="prev" href="../../../11/17/databricks-lakebase-postgres-beside-the-lakehouse/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>The Human in the Loop Is the Crumple Zone - bommel.xyz</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../../../assets/external/fonts.googleapis.com/css.49ea35f2.css">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/catppuccin.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+    <link rel="describedby" href="https://pages.bommel.xyz/llms.txt" title="llms.txt: index van alle posts voor AI-agents">
+
+  
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Human in the Loop Is the Crumple Zone - bommel.xyz">
+<meta property="og:description" content="Europe delayed its AI rules, withdrew its AI liability directive and pushed the risk into product law. The constraint on deployment is not what models can do, but who can explain a decision afterwards.">
+<meta property="og:image" content="https://pages.bommel.xyz/assets/images/social/blog/2026/12/08/the-human-in-the-loop-is-the-crumple-zone.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pages.bommel.xyz/blog/2026/12/08/the-human-in-the-loop-is-the-crumple-zone/">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:title" content="The Human in the Loop Is the Crumple Zone - bommel.xyz">
+<meta property="twitter:description" content="Europe delayed its AI rules, withdrew its AI liability directive and pushed the risk into product law. The constraint on deployment is not what models can do, but who can explain a decision afterwards.">
+<meta property="twitter:image" content="https://pages.bommel.xyz/assets/images/social/blog/2026/12/08/the-human-in-the-loop-is-the-crumple-zone.png">
+<link href="../../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="latte" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-phrase-human-in-the-loop-is-doing-more-work-than-it-can-carry" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="bommel.xyz" class="md-header__button md-logo" aria-label="bommel.xyz" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bommel.xyz
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The Human in the Loop Is the Crumple Zone
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="latte" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="mocha" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l137.3-137.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Blog
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="bommel.xyz" class="md-nav__button md-logo" aria-label="bommel.xyz" data-md-component="logo">
+      
+  <img src="../../../../../assets/logo.png" alt="logo">
+
+    </a>
+    bommel.xyz
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--new"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2024/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3">
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/culture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Culture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/dutch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dutch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/lifestyle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifestyle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/nature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/science/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/society/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Society
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/software-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/sport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/technology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/travel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/youtube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YouTube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_4">
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../author/eelco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eelco van Bommel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../tags/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.5 7A1.5 1.5 0 0 1 4 5.5 1.5 1.5 0 0 1 5.5 4 1.5 1.5 0 0 1 7 5.5 1.5 1.5 0 0 1 5.5 7m15.91 4.58-9-9C12.05 2.22 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l8.99 9c.37.36.87.59 1.42.59s1.05-.23 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.56-.23-1.06-.59-1.42"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../about/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 2a2 2 0 0 0-2 2v8h2V8h2v4h2V4a2 2 0 0 0-2-2zm0 2h2v2H4m18 9.5V14a2 2 0 0 0-2-2h-4v10h4a2 2 0 0 0 2-2v-1.5a1.54 1.54 0 0 0-1.5-1.5 1.54 1.54 0 0 0 1.5-1.5M20 20h-2v-2h2zm0-4h-2v-2h2M5.79 21.61l-1.58-1.22 14-18 1.58 1.22Z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#the-phrase-human-in-the-loop-is-doing-more-work-than-it-can-carry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The phrase "human in the loop" is doing more work than it can carry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-number-underneath-the-phrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The number underneath the phrase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-loop-the-pilots-were-never-told-existed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A loop the pilots were never told existed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-same-shape-without-an-aircraft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same shape, without an aircraft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#europe-tried-to-fix-this-and-made-it-narrower" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Europe tried to fix this, and made it narrower
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-market-looked-at-the-risk-and-stepped-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The market looked at the risk and stepped back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-professions-that-already-have-a-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two professions that already have a rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-this-argument-breaks-if-it-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this argument breaks, if it breaks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-would-hand-in-as-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you would hand in as proof
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../../" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+              <div class="md-post__authors md-typeset">
+                
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="/assets/eelco-avatar.png" alt="Eelco van Bommel">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        
+                          <a href="https://github.com/m3ssage">Eelco van Bommel</a>
+                        
+                      </strong>
+                      <br>
+                      Auteur
+                    </span>
+                  </div>
+                
+              </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-08 10:57:06+01:00" class="md-ellipsis">Tuesday, December 8, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"></path></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/ai/">AI</a>, 
+                              <a href="../../../../category/society/">Society</a>, 
+                              <a href="../../../../category/technology/">Technology</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              10 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:ai-act" class="md-tag">AI Act</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:boeing-737-max" class="md-tag">Boeing 737 MAX</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:syri" class="md-tag">SyRI</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:automation-bias" class="md-tag">automation bias</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:human-oversight" class="md-tag">human oversight</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:insurance" class="md-tag">insurance</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:liability" class="md-tag">liability</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../../tags/#tag:product-liability" class="md-tag">product liability</a>
+      
+    
+  </nav>
+
+
+
+  <h1>The Human in the Loop Is the Crumple Zone</h1>
+
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img align="right" alt="A close-up of a notary's calligraphic flourish on aged paper: a large ornamental cross pattern with the word BENEDIC worked into it twice, in black ink on a cream background" loading="lazy" src="/assets/the-human-in-the-loop-is-the-crumple-zone.png" width="250"></a></p>
+<p>Twenty-five airline pilots sat in a simulator. A fire warning lit up. It was false. Every single one of them shut down a healthy engine.</p>
+<p>Not a test of skill. A test of what happens when a person is put in charge of a machine that speaks with authority. The pilots were experienced, they were watching the instruments, and the cue replaced the alertness it was meant to support.</p>
+<p>Everything below is a variation on that number.</p>
+<!-- more -->
+
+<h3 id="the-phrase-human-in-the-loop-is-doing-more-work-than-it-can-carry">The phrase "human in the loop" is doing more work than it can carry<a class="headerlink" href="#the-phrase-human-in-the-loop-is-doing-more-work-than-it-can-carry" title="Permanent link">¶</a></h3>
+<p>It sounds like a safeguard. In law it is now a design requirement. Article 14 of Europe's AI Act asks that high-risk systems be built so they "can be effectively overseen by natural persons during the period in which they are in use."</p>
+<p>Regulation can require that a human is present. It cannot make that human competent to intervene, informed enough to notice, or given the time to act.</p>
+<p>So the question here is not whether AI is clever enough to trust. It is narrower: when a system like this is wrong, who is asked to explain it, and what are they allowed to answer with? Follow that and the debate about capability starts to look like a distraction.</p>
+<p>If you sign off on work a model produced, this is your problem before it is anyone else's.</p>
+<h3 id="the-number-underneath-the-phrase">The number underneath the phrase<a class="headerlink" href="#the-number-underneath-the-phrase" title="Permanent link">¶</a></h3>
+<p>Human factors researchers have a name for what happened in that simulator. Mosier and colleagues called it automation bias: "omission and commission errors resulting from the use of automated cues as a heuristic replacement for vigilant information seeking and processing."</p>
+<p>They also missed 55 percent of automation failures, on top of the engine.</p>
+<p>Three details make it harder to dismiss. These were current, type-qualified airline pilots with 12,370 hours of flying behind them. They had trained on the task and were reminded that a real engine fire trips five other indicators. The false alert was contradicted by every other instrument in front of them. The failures, the authors note, were "easily detectable by use of relevant information available from other cockpit instruments."</p>
+<p>And the pilots who missed the most were the most experienced. Omission rates tracked total flight hours, so experience made them worse at catching a failure, not better. Two-thirds came away with a false memory of a warning cue that had never been there. Most striking, the same pilots said on the questionnaire afterwards that a single alert without supporting cues would not justify shutting an engine down. They knew the right answer. They had just done the opposite.</p>
+<p>A NASA-funded experiment found the same pattern: 65 percent accuracy on six unannounced error events with a monitoring aid, against 97 percent without it. A 2012 review of decision-support software in medicine found that wrong advice raised the risk of an incorrect decision by 26 percent.</p>
+<p>A person watching a screen is not a control. It is a variable, and its effect has been measured.</p>
+<h3 id="a-loop-the-pilots-were-never-told-existed">A loop the pilots were never told existed<a class="headerlink" href="#a-loop-the-pilots-were-never-told-existed" title="Permanent link">¶</a></h3>
+<p>On 29 October 2018 Lion Air flight 610 went into the sea with 189 people aboard. On 10 March 2019 Ethiopian Airlines flight 302 followed, with 157. Between them, 346 people. The common cause was a routine called MCAS, which pushed the nose down in response to a faulty angle-of-attack input.</p>
+<p>The pilots were the human in the loop. Indonesia's KNKT found that "no information about MCAS was given in the flight crew manuals and MCAS was not included in the flight crew training."</p>
+<p>Ethiopia's investigation called Boeing's silence "an error of omission." Boeing, it noted, "assumed that pilots would recognize and address it."</p>
+<p>The US House Transportation Committee rejected the comfortable explanation. The Lion Air captain "had accumulated over 5,100 hours of flight time," it noted, indicating "seasoned pilots."</p>
+<p>Boeing, the committee found, "chose not to inform the vast majority of MAX pilots about the very existence of MCAS."</p>
+<p>You cannot oversee a system whose existence you have not been told about. Boeing paid more than US$2.5 billion under a deferred prosecution agreement.</p>
+<h3 id="the-same-shape-without-an-aircraft">The same shape, without an aircraft<a class="headerlink" href="#the-same-shape-without-an-aircraft" title="Permanent link">¶</a></h3>
+<p>In February 2020 the District Court of The Hague declared the Netherlands' SyRI welfare fraud detection system without binding effect. The reasoning was not that the model was inaccurate. It was that the model could not be examined.</p>
+<p>"The risk model and indicators ... are not public nor are they known to the data subjects," the court found.</p>
+<p>That made the legislation "insufficiently transparent and verifiable," and so contrary to Article 8 of the European Convention on Human Rights.</p>
+<p>The childcare benefits affair ran on the same logic at greater scale. The Dutch data protection authority found that nationality was used "as an indicator in a system that automatically designated certain applications as risky."</p>
+<p>Its conclusion was flat. "The entire system was designed in a discriminatory way and was used as such."</p>
+<p>The parliamentary probe found that basic principles of the rule of law had been broken, and that the reproach reached the legislature and the judiciary as well as the administration. Around 26,000 people had been assessed as affected by July 2022. The cabinet resigned in January 2021.</p>
+<p>A pilot who was not told about MCAS and a parent who was not told why an application was flagged are in the same position. Both were nominally in charge. Neither could see the thing that decided.</p>
+<h3 id="europe-tried-to-fix-this-and-made-it-narrower">Europe tried to fix this, and made it narrower<a class="headerlink" href="#europe-tried-to-fix-this-and-made-it-narrower" title="Permanent link">¶</a></h3>
+<p>Here the story takes a turn that is easy to miss, because it happened quietly and in two directions at once.</p>
+<p>The first attempt was the AI Act, which puts duties on providers and deployers: risk management, data control, technical docs, logging, transparency, accuracy and robustness. Then, on 27 July 2026, Regulation (EU) 2026/1744 amended Article 113 and moved the deadlines. High-risk systems in Annex III now apply from 2 December 2027, and systems embedded in regulated products from 2 August 2028.</p>
+<p>The reason given in the regulation's own recital is not that the technology needed more time. It is that the machinery around it did not arrive. "The delayed availability of standards, common specifications, and alternative guidance and the delayed establishment of national competent authorities lead to challenges that jeopardise the effective entry into application of those obligations."</p>
+<p>Standards, guidance, authorities. The law was written, then it waited for the people who would apply it.</p>
+<p>The second attempt went further and then vanished. The AI Liability Directive would have created a presumption of causality, so a claimant facing an opaque model would not have had to prove what happened inside it. It was announced for withdrawal in the Commission's 2025 work programme and formally withdrawn in October 2025. The European Parliament's legislative train now records its status as "Withdrawn."</p>
+<p>What replaced it is older and blunter. Directive (EU) 2024/2853, the revised Product Liability Directive, defines a product to include software. Recital 13 goes further: "a developer or producer of software, including AI system providers ... should be treated as a manufacturer." From 9 December 2026 an AI provider is a manufacturer under no-fault liability.</p>
+<p>Except the Directive compensates a narrow set of harms: death, personal injury, property damage, and the destruction of non-professional data. A wrong answer that costs a business money is not on that list. Pure economic loss from a plausible-sounding sentence stays a claim under ordinary negligence law in most of Europe, brought against a supplier whose terms say the output is provided "as is."</p>
+<p>That clause is not the last word. A court can set aside a term it finds unreasonably harsh, and no supplier escapes intent or gross negligence. What the Directive leaves out is the cheap, no-fault route. The one that does not require a business to prove what went on inside a model it cannot see.</p>
+<p>Europe wanted someone to hold responsible. It ended up with a rule that covers a broken arm and not a broken promise.</p>
+<h3 id="the-market-looked-at-the-risk-and-stepped-back">The market looked at the risk and stepped back<a class="headerlink" href="#the-market-looked-at-the-risk-and-stepped-back" title="Permanent link">¶</a></h3>
+<p>If liability were merely a cost, someone would price it and life would continue. Watch what the insurers did instead.</p>
+<p>In January 2026 the Insurance Services Office added optional endorsements to commercial general liability policies. They exclude injury and damage "arising out of" generative AI, in wording broad enough to cover text, images, audio, video and code.</p>
+<p>Berkley went further with an "absolute" exclusion for management liability, barring claims "based on, arising out of, or attributable to" the use, deployment or development of AI. Hamilton's professional liability endorsement excludes claims involving "any actual or alleged use of 'generative artificial intelligence' by the insured."</p>
+<p>Coverage lawyers have a name for what these endorsements end. Until now AI losses were absorbed by traditional policies because nothing in them said otherwise, an arrangement called "silent AI." It is closing. As of December 2026, no court had interpreted any of these exclusions.</p>
+<p>A market for the affirmative version does exist: Chaucer and Armilla launched a standalone AI liability product in April 2025, covering US insureds for hallucinations and model drift up to US<span class="arithmatex">\(25 million. Deloitte still sizes the whole global AI premium pool at around US\)</span>4.7 billion a year by 2032, which is not a large number next to the activity being insured. The insurers have not concluded that AI risk is unknowable. They have concluded it is uneconomic at the price buyers will pay.</p>
+<h3 id="two-professions-that-already-have-a-rule">Two professions that already have a rule<a class="headerlink" href="#two-professions-that-already-have-a-rule" title="Permanent link">¶</a></h3>
+<p>Two professions have answered the question, and neither answer depends on a human watching a screen.</p>
+<p>The Dutch accountants' body, the NBA, states in its 2026 guidance that AI is a tool. The certified professional, it says, retains full and undivided responsibility. More useful is the operational rule underneath that: "Alleen AI-output kan nooit als voldoende en geschikte controle-informatie worden beschouwd." AI output alone can never count as sufficient and appropriate audit evidence.</p>
+<p>That is a testable standard about evidence rather than attention. It does not ask whether the auditor was watching. It says what the auditor may hand in as proof.</p>
+<p>The difference matters if you are the one signing. A rule about attention leaves you arguing afterwards about what you noticed. A rule about evidence tells you, before you start, what you may point at.</p>
+<p>The Dutch centre for structural safety takes the same line. AI output "mag nooit zonder inhoudelijke controle worden overgenomen," may never be adopted without checking, and the constructor stays responsible.</p>
+<h3 id="where-this-argument-breaks-if-it-breaks">Where this argument breaks, if it breaks<a class="headerlink" href="#where-this-argument-breaks-if-it-breaks" title="Permanent link">¶</a></h3>
+<p>Any claim that liability is the universal brake has to survive automated credit. Upstart states that "more than 90% of loans are fully automated, with no human intervention," and originated 558,014 loans in the second quarter of 2026. High-stakes decisions, made at machine speed, with nobody signing each one.</p>
+<p>Look at what survived. The Consumer Financial Protection Bureau requires creditors to give accurate reasons for a refusal, even when a complex algorithm decides. Its guidance says, in four words that could serve as the thesis here: "There is no special exemption for artificial intelligence."</p>
+<p>The decision can be unsigned. The explanation cannot. What the regulator dropped was the ritual of a human clicking approve. What it kept was the obligation to account for the outcome.</p>
+<p>And the headcount numbers refuse to cooperate with the simple version of the story. Eurostat reports 62.52 percent of EU enterprises in information and communication using AI in 2025, against 10.79 percent in construction. Across the Atlantic that pattern dissolves: the American Medical Association puts physician use at 81 percent, developer surveys put their own figure at 80. The rates are almost identical and the exposure is not.</p>
+<p>What differs is what the AI is allowed to decide. Most of that 81 percent is administrative: the AMA reports the common uses "are centered on medical research summarization and clinical care documentation." Writing up a consultation is not the risk of deciding what is wrong with the patient.</p>
+<p>For the high-stakes work the stated blocker is explicit. "Clear liability frameworks rank highest among regulatory actions essential to build physician trust and increase adoption of AI tools." Physicians named liability design before capability, before cost, before accuracy.</p>
+<h3 id="what-you-would-hand-in-as-proof">What you would hand in as proof<a class="headerlink" href="#what-you-would-hand-in-as-proof" title="Permanent link">¶</a></h3>
+<p>The crumple zone in a car is not a safety feature for the driver. It is a designed deformation, placed where the energy is absorbed at the least cost to the structure.</p>
+<p>Madeleine Clare Elish borrowed the image in 2019: "responsibility for an action may be misattributed to a human actor who had limited control over the behavior of an automated or autonomous system."</p>
+<p>The metaphor is uneven on purpose. "While the crumple zone in a car is meant to protect the human driver," she wrote, "the moral crumple zone protects the integrity of the technological system, at the expense of the nearest human operator."</p>
+<p>Ben Green studied 41 rules that require human oversight of government algorithms. They "provide a false sense of security in adopting algorithms," he found, and "enable vendors and agencies to shirk accountability for algorithmic harms."</p>
+<p>Twenty-five pilots shut down a healthy engine because a machine told them to. The fix was never to ask them to concentrate harder. It was to tell them the system existed, then change the system.</p>
+<p>The useful question about any AI system is not what it can do. It is the one a regulator, an insurer or a court will eventually ask: when this is wrong, who explains it, and what are they permitted to answer with? Where that question has a real answer, deployment moves. Where it does not, we get a person at a screen, watching a process they cannot see, carrying the blame for a decision they did not make.</p>
+<h3 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://publications.europa.eu/resource/celex/32024R1689">Regulation (EU) 2024/1689 (AI Act), consolidated text</a></li>
+<li><a href="https://publications.europa.eu/resource/celex/32026R1744">Regulation (EU) 2026/1744 (digital omnibus on AI)</a></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission: regulatory framework for AI</a></li>
+<li><a href="https://publications.europa.eu/resource/celex/32024L2853">Directive (EU) 2024/2853 (Product Liability Directive)</a></li>
+<li><a href="https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive">European Parliament Legislative Train: AI Liability Directive, status Withdrawn</a></li>
+<li><a href="https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894423.htm">Insurance Journal: AI exclusions in liability policies</a></li>
+<li><a href="https://lmalloyds.com/campaigns/the-impact-of-artificial-intelligence-on-the-international-eo-market/">Lloyd's Market Association: AI and the international E&amp;O market</a></li>
+<li><a href="https://lmalloyds.com/campaigns/understanding-ai-exposures-ai-loss-scenarios-survey-results">Lloyd's Market Association: AI loss scenarios survey</a></li>
+<li><a href="https://media.chaucergroup.com/documents/Press_release_-_Chaucer_x_Armilla_AI.pdf">Chaucer and Armilla: standalone AI liability product</a></li>
+<li><a href="https://www.munichre.com/en/solutions/for-industry-clients/insure-ai.html">Munich Re: insuring AI</a></li>
+<li><a href="https://www.deloitte.com/us/en/insights/industry/financial-services/risk-insurance-for-ai.html">Deloitte: insurance for AI risk</a></li>
+<li><a href="https://estsjournal.org/index.php/ests/article/download/260/177">Elish, Moral Crumple Zones, Engaging Science, Technology, and Society 5 (2019)</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/11540946/">Mosier, Skitka, Heers and Burdick, Automation bias: decision making and performance in high-tech cockpits, International Journal of Aviation Psychology 8(1) (1998)</a></li>
+<li><a href="https://web.mit.edu/16.459/www/parasuraman.pdf">Parasuraman and Riley, Humans and Automation, Human Factors 39(2) (1997)</a></li>
+<li><a href="https://ntrs.nasa.gov/citations/19980048379">NASA: flight-part-task automation study, NASA/CR-1998-207767</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751">JAMIA: automation bias in decision support, 19(1) (2012)</a></li>
+<li><a href="https://arxiv.org/abs/2109.05067">Green, The Flaws of Policies Requiring Human Oversight of Government Algorithms (arXiv:2109.05067)</a></li>
+<li><a href="https://www.flightradar24.com/blog/wp-content/uploads/2019/10/JT610-PK-LQP-Final-Report.pdf">KNKT: Lion Air JT610 final report</a></li>
+<li><a href="https://bea.aero/fileadmin/user_upload/ET_302__B737-8MAX_ACCIDENT_FINAL_REPORT.pdf">EAIB: Ethiopian Airlines ET302 final report</a></li>
+<li><a href="https://democrats-transportation.house.gov/imo/media/doc/final_boeing_737_max_report1.pdf">US House Committee on Transportation and Infrastructure: 737 MAX report</a></li>
+<li><a href="https://www.justice.gov/archives/opa/pr/boeing-charged-737-max-fraud-conspiracy-and-agrees-pay-over-25-billion">US Department of Justice: Boeing deferred prosecution agreement</a></li>
+<li><a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBDHA:2020:1878">Rechtbank Den Haag: SyRI judgment, ECLI:NL:RBDHA:2020:1878</a></li>
+<li><a href="https://autoriteitpersoonsgegevens.nl/actueel/werkwijze-belastingdienst-in-strijd-met-de-wet-en-discriminerend">Autoriteit Persoonsgegevens: tax administration ruling, 17 July 2020</a></li>
+<li><a href="https://tweedekamer.nl/sites/default/files/atoms/files/20201217_eindverslag_parlementaire_ondervragingscommissie_kinderopvangtoeslag.pdf">Tweede Kamer: Ongekend onrecht, eindverslag ondervragingscommissie</a></li>
+<li><a href="https://www.nba.nl/siteassets/tools-en-ondersteuning/publicaties/2026/20260604-ai-leidraad-2-ai-toegepast.pdf">NBA: Leidraad 2, AI toegepast (2026)</a></li>
+<li><a href="https://pcaobus.org/documents/generative-ai-spotlight.pdf">PCAOB: staff spotlight on generative AI</a></li>
+<li><a href="https://kpcv.nl/verantwoord-gebruik-van-ai-in-relatie-tot-constructieve-veiligheid/">Kennisportaal Constructieve Veiligheid: verantwoord gebruik van AI</a></li>
+<li><a href="https://www.consumerfinance.gov/archive/newsroom/cfpb-issues-guidance-on-credit-denials-by-lenders-using-artificial-intelligence/">CFPB: adverse action notices and artificial intelligence</a></li>
+<li><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Eurostat: use of artificial intelligence in enterprises, 2025</a></li>
+<li><a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-ai-usage-among-doctors-doubles-confidence-technology-grows">AMA: physician AI usage survey 2026</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Signature_notaire_espagnol.jpg">Wikimedia Commons: Signature notaire espagnol (public domain)</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/m3ssage" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/eelcovb" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/eelcovb/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h3>Cookie consent</h3>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["announce.dismiss", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.top", "navigation.indexes", "navigation.expand", "search.suggest", "search.highlight", "search.share", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">document.querySelectorAll('.glightbox').forEach(function(element) {
+    try {
+        var img = element.querySelector('img');
+        if (img && img.src) {
+            element.setAttribute('href', img.src);
+        } else {
+            console.log('No img element with src attribute found');
+        }
+    } catch (error) {
+        console.log('Error:', error);
+    }
+});
+const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
