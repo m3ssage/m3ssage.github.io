@@ -11,8 +11,9 @@ Every post is listed below with its date, category and one-line summary, newest 
 - [Sitemap](https://pages.bommel.xyz/sitemap.xml): every URL with a lastmod date
 
 
-## AI (7)
+## AI (8)
 
+- [The Human in the Loop Is the Crumple Zone](https://pages.bommel.xyz/blog/2026/12/08/the-human-in-the-loop-is-the-crumple-zone/): Europe delayed its AI rules, withdrew its AI liability directive and pushed the risk into product law. The constraint on deployment is not what models can do, but who can explain a decision afterwards. (2026-12-08)
 - [Software Isn't Dead, Generic Software Is](https://pages.bommel.xyz/blog/2026/10/24/software-isnt-dead-generic-software-is/): Chris Ashby argues the generic SaaS dashboard is running out of road, and names eight other shapes of software that are wide open in the agent era. (2026-10-24)
 - [From chatbot to agent: the AI that stopped waiting for a prompt | Bert Slagter and Jelle van Baardewijk #2376](https://pages.bommel.xyz/blog/2026/10/07/the-rise-of-ai-from-chatbot-to-agent--bert-slagter-and-jelle-van-baardewijk-2376/): Bert Slagter on how a language model is made, which numbers the episode gets wrong, and what changes when AI stops waiting for a prompt. (2026-10-07)
 - [The Real Lesson of Firstmate: In the Age of Agents, Build the Tools That Fit You](https://pages.bommel.xyz/blog/2026/09/16/the-real-lesson-of-firstmate-in-the-age-of-agents-build-the-tools-that-fit-you/): The real lesson of Firstmate: wrappers around existing tools, worktrees and validation, and four principles worth stealing. (2026-09-16)
