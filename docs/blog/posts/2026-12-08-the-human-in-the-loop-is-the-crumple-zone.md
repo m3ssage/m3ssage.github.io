@@ -34,6 +34,8 @@ It sounds like a safeguard. In law it is now a design requirement. Article 14 of
 
 Regulation can require that a human is present. It cannot make that human competent to intervene, informed enough to notice, or given the time to act.
 
+Operators describe the same ceiling from the inside. At the Forbes CIO Summit in November, Vanguard's global CIO, Nitin Tandon, said that having a person look at every AI output "does not scale", because "either the human will become a bottleneck or the process just becomes a rubber stamp exercise." The role he gives humans is to set the boundaries, review the exceptions and own the consequential decisions.
+
 So the question here is not whether AI is clever enough to trust. It is narrower: when a system like this is wrong, who is asked to explain it, and what are they allowed to answer with? Follow that and the debate about capability starts to look like a distraction.
 
 If you sign off on work a model produced, this is your problem before it is anyone else's.
@@ -140,6 +142,14 @@ What differs is what the AI is allowed to decide. Most of that 81 percent is adm
 
 For the high-stakes work the stated blocker is explicit. "Clear liability frameworks rank highest among regulatory actions essential to build physician trust and increase adoption of AI tools." Physicians named liability design before capability, before cost, before accuracy.
 
+### The human moves to the threshold
+
+Vanguard runs the version Tandon describes. The firm started two client-facing tools, a digital advisor and an AI assistant on its website and in its app, with a small group of clients under 100% human oversight. Each output is scored by a set of AI judges for content accuracy, tone, regulatory compliance, usefulness and safety. A score inside the pre-set thresholds lets the answer through; one that falls outside sends it to a person. Ten months in, the firm says it is scaling the tools and reducing the amount of human oversight.
+
+The shape differs from the one the AI Act describes: a person at the boundary rather than at every output. It also moves the question of this article up one level. The gate that decides whether a person ever sees an answer is itself a model. Who calibrated the judges, who set the thresholds, and what can they answer with when a judge lets a wrong answer through?
+
+The audit rule above does not get easier to meet by adding a model to the loop. AI output alone can never count as sufficient and appropriate audit evidence, and a panel of AI judges is still AI output. A judge can clear a decision. Someone still has to explain it.
+
 ### What you would hand in as proof
 
 The crumple zone in a car is not a safety feature for the driver. It is a designed deformation, placed where the energy is absorbed at the least cost to the structure.
@@ -186,4 +196,7 @@ The useful question about any AI system is not what it can do. It is the one a r
 - [CFPB: adverse action notices and artificial intelligence](https://www.consumerfinance.gov/archive/newsroom/cfpb-issues-guidance-on-credit-denials-by-lenders-using-artificial-intelligence/)
 - [Eurostat: use of artificial intelligence in enterprises, 2025](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises)
 - [AMA: physician AI usage survey 2026](https://www.ama-assn.org/press-center/ama-press-releases/ama-ai-usage-among-doctors-doubles-confidence-technology-grows)
+- [Forbes: 2026 Forbes CIO Summit](https://forbes.com/sites/forbesliveteam/2026/11/18/2026-forbes-cio-summit)
+- [Forbes: Governing the Intelligent Enterprise While Maintaining Trust (video)](https://forbes.com/video/e9064450-1c0b-40ec-b7a8-5aab3b877af1)
+- [Instagram: Forbes on Nitin Tandon and human-in-the-loop](https://www.instagram.com/reel/Dg5LWidR71G/)
 - [Wikimedia Commons: Signature notaire espagnol (public domain)](https://commons.wikimedia.org/wiki/File:Signature_notaire_espagnol.jpg)
