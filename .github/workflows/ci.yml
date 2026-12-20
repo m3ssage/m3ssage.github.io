@@ -1,11 +1,13 @@
-name: ci 
+name: ci
 on:
   push:
     branches:
-      - master 
       - main
 permissions:
   contents: write
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -27,7 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
+          cache: pip
+      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
       - uses: actions/cache@v4
         with:
           key: mkdocs-material-${{ env.cache_id }}
@@ -42,6 +45,8 @@ jobs:
           python3 scripts/scoreboard.py --baseline scripts/complexity-baseline.json
       - name: Constraints-referenties (verwijzingen leven)
         run: python3 scripts/constraints_refs.py
+      - name: llms.txt up-to-date
+        run: python3 scripts/gen_llms.py --check
       - name: Strict build (quality gate)
         run: mkdocs build --strict --site-dir /tmp/strict-build
-      - run: mkdocs gh-deploy --force 
+      - run: mkdocs gh-deploy --force

@@ -24,22 +24,23 @@
   --md-primary-bg-color: var(--ctp-latte-base);
   --md-primary-bg-color--light: var(--ctp-latte-crust);
 
-  /* Footer: blue background, near-white text */
+  /* Footer: blue background, white text (4.91:1 on #1e66f5, 6.90:1 on darker strip) */
   --md-footer-bg-color: var(--ctp-latte-blue);
   --md-footer-bg-color--dark: color-mix(in srgb, var(--ctp-latte-blue) 80%, black);
-  --md-footer-fg-color: var(--ctp-latte-base);
-  --md-footer-fg-color--light: var(--ctp-latte-crust);
-  --md-footer-fg-color--lighter: var(--ctp-latte-surface0);
+  --md-footer-fg-color: #ffffff;
+  --md-footer-fg-color--light: var(--ctp-latte-base);
+  --md-footer-fg-color--lighter: var(--ctp-latte-crust);
 
   /* Header bar & tabs on mauve */
   --ctp-hdr: var(--ctp-latte-mauve);
   --ctp-hdr-fg: var(--ctp-latte-base);
 
   /* ---- Accessibility (WCAG AA) — measured with Lighthouse 13.4.1 on /blog/, 2026-09-25 ----
-     Latte green (#40a02b) as the link colour scores 2.96:1 on the base background; body-size
-     text needs 4.5:1. Darkened 20% (same hue) it lands on 4.56:1 and fixes every link at once
-     (meta links, post actions, heading anchors). */
+     Latte green (#40a02b) as link/accent colour scores 2.96:1 on base; body-size text needs
+     4.5:1. Darkened 20% (same hue) it lands on 4.56:1 and fixes body links, active TOC links
+     and active sidebar items at once. */
   --md-typeset-a-color: #2f7d1f;
+  --md-accent-fg-color: #2f7d1f;
   /* Material's default secondary text colour measured 4.45:1 on base — just under AA. */
   --md-default-fg-color--light: #5f6061;
 }
@@ -125,42 +126,78 @@
   color: #ffffff;
 }
 
-/* ---- Cookie-consent buttons (only place .md-button is used on this site) ----
-   catppuccin.css styles .md-button as a solid button with --md-default-bg-color as text colour,
-   but Material's own `.md-typeset .md-button` (specificity 0,3,0 against 0,1,0) keeps the TEXT at
-   --md-primary-fg-color. The "Manage settings" label therefore rendered mauve-on-mauve (1.00:1)
-   in both schemes: an apparently empty button next to an identical-looking solid "Accept".
-   The same clash made the hover of BOTH buttons accent-green with --md-accent-bg-color text
-   (2.39:1 Latte, 1.03:1 Mocha — invisible in dark mode). Both states are restated here with the
-   scheme-aware tokens, so the pair is unambiguous and readable either way:
-     idle : Accept = solid primary, Manage = outlined primary (stock Material's secondary look)
-     hover: the states swap (invert), which keeps the text readable on either background.
-   Measured WCAG ratios, Latte / Mocha — idle 4.79 / 9.23, Manage idle 4.79 / 8.07 (text on the
-   banner's --md-default-bg-color), hover 4.79 / 9.23: all ≥ AA (4.5:1). */
-.md-typeset .md-consent__controls .md-button--primary {
-  background-color: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
+/* ---- Link hover, sidebar active state & search placeholder (WCAG AA + vendored overrides) ---- */
+
+/* catppuccin.css uses --md-primary-fg-color--light (#7287fd) on hover, which scores 2.81:1 on
+   Latte base (#eff1f5). Latte mauve (#8839ef) scores 4.79:1 and matches the header. */
+[data-md-color-scheme="latte"] .md-typeset a:hover {
+  color: var(--ctp-latte-mauve);
 }
 
-.md-typeset .md-consent__controls .md-button--primary:focus,
-.md-typeset .md-consent__controls .md-button--primary:hover {
-  background-color: var(--md-primary-bg-color);
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-primary-fg-color);
+/* catppuccin.css sets `.md-nav--primary .md-nav__link { color: ... !important }` after its own
+   active/hover rules, wiping out active sidebar highlighting. Restore it here. */
+[data-md-color-scheme="latte"] .md-nav--primary .md-nav__link--active,
+[data-md-color-scheme="mocha"] .md-nav--primary .md-nav__link--active {
+  color: var(--md-accent-fg-color) !important;
+  font-weight: 600;
 }
 
-.md-typeset .md-consent__controls .md-button:not(.md-button--primary) {
-  background-color: transparent;
-  border: 0.1rem solid var(--md-primary-fg-color);
-  color: var(--md-primary-fg-color);
+[data-md-color-scheme="latte"] .md-nav--primary .md-nav__link:hover,
+[data-md-color-scheme="mocha"] .md-nav--primary .md-nav__link:hover {
+  color: var(--md-accent-fg-color) !important;
 }
 
-.md-typeset .md-consent__controls .md-button:not(.md-button--primary):focus,
-.md-typeset .md-consent__controls .md-button:not(.md-button--primary):hover {
-  background-color: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
+/* Mocha search placeholder at opacity 0.6 scored 4.18:1 on surface0 (#313244); subtext1 at
+   0.85 reaches 5.58:1. */
+[data-md-color-scheme="mocha"] .md-search__input::placeholder {
+  color: var(--ctp-mocha-subtext1) !important;
+  opacity: 0.85;
+}
+
+/* Latte admonition titles: stock peach/sky/green scored 2.30-2.96:1 on tinted mantle.
+   Darkened variants land at 4.81-5.19:1 (AA). */
+[data-md-color-scheme="latte"] .md-typeset .warning > .admonition-title,
+[data-md-color-scheme="latte"] .md-typeset .warning > summary {
+  color: #9c3800;
+}
+
+[data-md-color-scheme="latte"] .md-typeset .info > .admonition-title,
+[data-md-color-scheme="latte"] .md-typeset .info > summary {
+  color: #025d87;
+}
+
+[data-md-color-scheme="latte"] .md-typeset .success > .admonition-title,
+[data-md-color-scheme="latte"] .md-typeset .success > summary {
+  color: #266918;
+}
+
+/* ---- Permalinks on headings ----
+   catppuccin.css hides .headerlink completely despite `toc: permalink: true` in mkdocs.yml.
+   Reveal subtly on heading hover or keyboard focus so section links remain shareable. */
+.md-typeset .headerlink {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.md-typeset :is(h1, h2, h3, h4, h5, h6):hover .headerlink,
+.md-typeset .headerlink:focus-visible {
+  opacity: 0.7;
+}
+
+/* ---- Responsive header images ----
+   Posts place their 250px header image with `{ align=right width="250" }`. On narrow mobile
+   viewports (<600px), floating a 250px image leaves ~100px for the opening paragraph. Unfloat
+   and centre it on small screens while keeping the HTML width="250" attribute intact. */
+@media screen and (max-width: 37.5em) {
+  .md-typeset img[align="right"],
+  .md-typeset img[align="left"] {
+    float: none;
+    display: block;
+    margin: 0 auto 1rem;
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* ---- Image outlines ----
